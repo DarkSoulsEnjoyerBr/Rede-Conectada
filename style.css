@@ -1,0 +1,428 @@
+/**
+ * assets/css/style.css
+ * Estilos customizados da aplicação Rede Conectada
+ */
+
+/* ========================================
+   ESTILOS GERAIS
+   ======================================== */
+
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #0dcaf0;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+}
+
+* {
+    /* Define a caixa de tamanho como border-box para evitar problemas de espaçamento */
+    box-sizing: border-box;
+}
+
+body {
+    /* Cor de fundo e fonte padrão */
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+html, body {
+    /* Garante que o footer fique no final e o conteúdo cresça */
+    height: 100%;
+}
+
+body > main {
+    /* Espaço mínimo para garantir que footer não sobreponha conteúdo */
+    min-height: calc(100vh - 200px);
+}
+
+/* ========================================
+   NAVEGAÇÃO
+   ======================================== */
+
+.navbar {
+    /* Configurações da barra de navegação */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    /* Estilo da marca/logo */
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.navbar-brand:hover {
+    /* Efeito ao passar mouse sobre a marca */
+    color: #0dcaf0 !important;
+}
+
+/* ========================================
+   CARDS DE EVENTOS
+   ======================================== */
+
+.evento-card {
+    /* Estilo dos cards que exibem eventos */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    margin-bottom: 10px;
+}
+
+.evento-card:hover {
+    /* Efeito ao passar mouse: levanta um pouco */
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.evento-card .card-title {
+    /* Titulo do card com peso e tamanho definidos */
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.evento-card .badge {
+    /* Estilo das badges de categoria */
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+}
+
+/* ========================================
+   FORMULÁRIOS
+   ======================================== */
+
+.form-control, .form-select {
+    /* Estilo dos campos do formulário */
+    border: 1px solid #ddd;
+    border-radius: 0.375rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    /* Foco dos campos do formulário */
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+    /* Estilo das labels dos formulários */
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   BOTÕES
+   ======================================== */
+
+.btn {
+    /* Estilo geral dos botões */
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    /* Botão primário */
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    /* Hover do botão primário */
+    background-color: #0b5ed7;
+    border-color: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    /* Botão de sucesso (inscrição) */
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-success:hover {
+    /* Hover do botão de sucesso */
+    background-color: #157347;
+    border-color: #157347;
+}
+
+.btn-sm {
+    /* Botões pequenos (nas tabelas) */
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* ========================================
+   ALERTAS
+   ======================================== */
+
+.alert {
+    /* Estilo dos alertas */
+    border-radius: 0.375rem;
+    border: none;
+}
+
+.alert-info {
+    /* Alerta de informação */
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.alert-success {
+    /* Alerta de sucesso */
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.alert-danger {
+    /* Alerta de erro */
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.alert-warning {
+    /* Alerta de aviso */
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+/* ========================================
+   TABELAS
+   ======================================== */
+
+.table {
+    /* Estilo das tabelas */
+    background-color: white;
+    border-collapse: collapse;
+}
+
+.table-dark {
+    /* Cabeçalho da tabela em cor escura */
+    background-color: var(--dark-color);
+}
+
+.table thead th {
+    /* Estilo do cabeçalho das tabelas */
+    border-bottom: 2px solid #dee2e6;
+    padding: 1rem;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    /* Efeito ao passar mouse sobre linha */
+    background-color: #f9f9f9;
+}
+
+/* ========================================
+   CARDS GERAIS
+   ======================================== */
+
+.card {
+    /* Estilo dos cards */
+    border: 1px solid #ddd;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    /* Cabeçalho dos cards */
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    padding: 1rem;
+}
+
+.card-body {
+    /* Corpo dos cards */
+    padding: 1.5rem;
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+
+.badge {
+    /* Estilo das badges */
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.badge-primary {
+    /* Badge primária */
+    background-color: var(--primary-color);
+}
+
+.badge-success {
+    /* Badge de sucesso */
+    background-color: var(--success-color);
+}
+
+/* ========================================
+   BARRAS DE PROGRESSO
+   ======================================== */
+
+.progress {
+    /* Estilo das barras de progresso */
+    height: 25px;
+    border-radius: 0.375rem;
+}
+
+.progress-bar {
+    /* Barra preenchida */
+    transition: width 0.3s ease;
+}
+
+/* ========================================
+   GRUPO DE LISTAS
+   ======================================== */
+
+.list-group {
+    /* Estilo da lista de menu lateral */
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.list-group-item {
+    /* Item da lista */
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    /* Hover no item da lista */
+    background-color: #f8f9fa;
+}
+
+.list-group-item.active {
+    /* Item ativo */
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* ========================================
+   DROPDOWN (MENUS)
+   ======================================== */
+
+.dropdown-menu {
+    /* Menu dropdown */
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item:hover {
+    /* Item do dropdown ao passar mouse */
+    background-color: #f8f9fa;
+    color: var(--primary-color);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN (Celulares e Tablets)
+   ======================================== */
+
+/* Telas muito pequenas (até 576px) */
+@media (max-width: 575.98px) {
+    .evento-card {
+        margin-bottom: 15px;
+    }
+
+    .container-fluid {
+        padding: 0 10px;
+    }
+
+    .table {
+        font-size: 0.875rem;
+    }
+
+    .btn-sm {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+/* Telas pequenas (até 768px) */
+@media (max-width: 767.98px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .card {
+        margin-bottom: 15px;
+    }
+
+    .sticky-top {
+        position: static !important;
+        margin-top: 20px;
+    }
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+    /* Estilo do rodapé */
+    margin-top: auto;
+    border-top: 1px solid #ddd;
+}
+
+/* ========================================
+   UTILITÁRIOS
+   ======================================== */
+
+.shadow-sm {
+    /* Sombra pequena */
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+}
+
+.shadow {
+    /* Sombra média */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.shadow-lg {
+    /* Sombra grande */
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.text-muted {
+    /* Texto suavizado */
+    color: #6c757d !important;
+}
+
+.text-center {
+    /* Texto centralizado */
+    text-align: center;
+}
+
+.text-uppercase {
+    /* Texto em maiúsculas */
+    text-transform: uppercase;
+}
+
+.text-success {
+    /* Texto de sucesso */
+    color: var(--success-color);
+}
+
+.text-danger {
+    /* Texto de erro */
+    color: var(--danger-color);
+}
+
+.mb-0 {
+    /* Sem margem inferior */
+    margin-bottom: 0 !important;
+}
+
+.mt-5 {
+    /* Margem superior grande */
+    margin-top: 3rem !important;
+}
+
+.mb-5 {
+    /* Margem inferior grande */
+    margin-bottom: 3rem !important;
+}

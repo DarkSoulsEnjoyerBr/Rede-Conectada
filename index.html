@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 Rede Conectada - Sistema de Gestão de Eventos</title>
+    
+    <!-- Bootstrap CSS para layout responsivo -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons para ícones -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- CSS customizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ========================================
+         NAVEGAÇÃO PRINCIPAL
+         ======================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow" id="navbar">
+        <div class="container-fluid">
+            <!-- Logo da aplicação -->
+            <a class="navbar-brand" href="#" onclick="app.irPara('home')">
+                <strong>🌐 Rede Conectada</strong>
+            </a>
+
+            <!-- Botão do menu mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu de navegação -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="navMenu">
+                    <!-- Menu será preenchido dinamicamente -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         CONTEÚDO PRINCIPAL
+         ======================================== -->
+    <main class="container-fluid">
+        <!-- Div para renderizar conteúdo dinamicamente -->
+        <div id="app-content" class="mt-4 mb-4"></div>
+    </main>
+
+    <!-- ========================================
+         RODAPÉ
+         ======================================== -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>🌐 Rede Conectada</h5>
+                    <p class="text-muted">Sistema de Gestão de Eventos e Inscrições</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted">&copy; 2026 Rede Conectada. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         TEMPLATES HTML (Invisíveis, usados via JS)
+         ======================================== -->
+
+    <!-- Template: Página de Login -->
+    <template id="template-login">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <h1 class="text-center mb-4">🔐 Login</h1>
+                        <form id="formLogin" onsubmit="auth.fazerLogin(event)">
+                            <div class="alert alert-danger d-none" id="loginErro"></div>
+                            <div class="mb-3">
+                                <label for="loginEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="loginEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginSenha" class="form-label">Senha</label>
+                                <input type="password" class="form-control" id="loginSenha" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                        </form>
+                        <hr>
+                        <p class="text-center">
+                            Não tem conta? <a href="#" onclick="app.irPara('registro')">Cadastre-se aqui</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template: Página de Registro -->
+    <template id="template-registro">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-body p-4">
+                        <h1 class="text-center mb-4">📝 Criar Conta</h1>
+                        <form id="formRegistro" onsubmit="auth.fazerRegistro(event)">
+                            <div class="alert alert-danger d-none" id="registroErro"></div>
+                            <div class="alert alert-success d-none" id="registroSucesso"></div>
+                            <div class="mb-3">
+                                <label for="registroNome" class="form-label">Nome Completo</label>
+                                <input type="text" class="form-control" id="registroNome" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registroEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="registroEmail" required>
+                                <small id="emailFeedback" class="d-block mt-1"></small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registroSenha" class="form-label">Senha</label>
+                                <input type="password" class="form-control" id="registroSenha" required>
+                                <small class="text-muted">Mínimo 6 caracteres</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="registroConfirmar" class="form-label">Confirmar Senha</label>
+                                <input type="password" class="form-control" id="registroConfirmar" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+                        </form>
+                        <hr>
+                        <p class="text-center">
+                            Já tem conta? <a href="#" onclick="app.irPara('login')">Faça login aqui</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template: Página Home (Listar Eventos) -->
+    <template id="template-home">
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="mb-4">🎉 Eventos Disponíveis</h1>
+                <div id="eventosList" class="row"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template: Card de Evento -->
+    <template id="template-card-evento">
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card evento-card h-100 shadow-sm">
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2"></span>
+                    <h5 class="card-title"></h5>
+                    <p class="card-text text-muted"></p>
+                    <ul class="list-unstyled small">
+                        <li><i class="bi bi-calendar"></i> <span class="data-evento"></span></li>
+                        <li><i class="bi bi-clock"></i> <span class="hora-evento"></span></li>
+                        <li><i class="bi bi-geo-alt"></i> <span class="local-evento"></span></li>
+                        <li><i class="bi bi-people"></i> <span class="inscritos-evento"></span></li>
+                    </ul>
+                    <p class="mb-0"><strong>Preço: <span class="preco-evento"></span></strong></p>
+                </div>
+                <div class="card-footer bg-white border-top">
+                    <!-- Botão será preenchido dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template: Detalhes do Evento -->
+    <template id="template-evento-detalhes">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="mb-3"></h1>
+                <div class="mb-4">
+                    <span class="badge bg-primary me-2"></span>
+                    <span class="badge bg-info"></span>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>📋 Informações do Evento</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Data:</strong> <span class="data-evento"></span></p>
+                        <p><strong>Horário:</strong> <span class="hora-evento"></span></p>
+                        <p><strong>Local:</strong> <span class="local-evento"></span></p>
+                        <p><strong>Capacidade:</strong> <span class="capacidade-evento"></span> participantes</p>
+                        <p><strong>Preço:</strong> <span class="preco-evento"></span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5>📝 Descrição</h5>
+                    </div>
+                    <div class="card-body">
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card sticky-top shadow">
+                    <div class="card-body">
+                        <h4 class="card-title mb-3">Vagas Disponíveis</h4>
+                        <div class="mb-3">
+                            <div class="progress">
+                                <div class="progress-bar"></div>
+                            </div>
+                            <small class="text-muted vagas-info"></small>
+                        </div>
+                        <!-- Conteúdo específico será preenchido dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template: Meus Eventos -->
+    <template id="template-meus-eventos">
+        <div class="row">
+            <div class="col-lg-12">
+                <h1 class="mb-4">📅 Meus Eventos</h1>
+                <div class="table-responsive">
+                    <table class="table table-striped" id="meusEventosTable">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Evento</th>
+                                <th>Data</th>
+                                <th>Horário</th>
+                                <th>Local</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="meusEventosBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template: Dashboard Admin -->
+    <template id="template-dashboard">
+        <div class="row">
+            <div class="col-md-2">
+                <div class="list-group">
+                    <a href="#" onclick="app.irPara('dashboard', 'listar')" class="list-group-item list-group-item-action ativo">
+                        📋 Listar Eventos
+                    </a>
+                    <a href="#" onclick="app.irPara('dashboard', 'criar')" class="list-group-item list-group-item-action">
+                        ➕ Criar Evento
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-10">
+                <!-- Conteúdo será preenchido dinamicamente -->
+                <div id="dashboardContent"></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts da aplicação -->
+    <script src="script.js"></script>
+</body>
+</html>
